@@ -6,8 +6,8 @@ import atlas from "@/assets/project-atlas.jpg";
 import pulse from "@/assets/project-pulse.jpg";
 import verde from "@/assets/project-verde.jpg";
 import monolith from "@/assets/project-monolith.jpg";
-import team1 from "@/assets/team-1.jpg";
-import team3 from "@/assets/team-3.jpg";
+import ashikurPhoto from "@/assets/ashikur-rahman.png.asset.json";
+import mashrafePhoto from "@/assets/mashrafe-molla.png.asset.json";
 
 export const STUDIO = {
   name: "Formant",
@@ -385,6 +385,7 @@ export type Founder = {
   focus: string;
   image: string;
   bio: string;
+  skills: string[];
   links: { label: string; href: string }[];
 };
 
@@ -392,23 +393,27 @@ export const FOUNDERS: Founder[] = [
   {
     name: "Ashikur Rahman",
     role: "Co-Founder",
-    focus: "Creative Direction & Strategy",
-    image: team1,
-    bio: "Ashikur leads brand and design. Ten years of shaping identities and websites for startups and global names taught him one thing: clarity sells.",
+    focus: "Engineering Systems & Performance",
+    image: ashikurPhoto.url,
+    bio: "Owns the engineering layer: TypeScript architecture, edge delivery and performance budgets measured on real devices.",
+    skills: ["React 19 & TypeScript", "Performance testing", "API integrations", "Core Web Vitals"],
     links: [
-      { label: "LinkedIn", href: "https://linkedin.com" },
-      { label: "Dribbble", href: "https://dribbble.com" },
+      { label: "Portfolio", href: "https://example.com" },
+      { label: "GitHub", href: "https://github.com" },
+      { label: "WhatsApp", href: "https://wa.me/8801712345678" },
     ],
   },
   {
     name: "Mashrafe Molla",
     role: "Co-Founder",
-    focus: "Engineering & Delivery",
-    image: team3,
-    bio: "Mashrafe runs engineering. He turns ambitious designs into fast, accessible, rock-solid products — and makes sure every launch lands on time.",
+    focus: "UI Direction & Frontend Architecture",
+    image: mashrafePhoto.url,
+    bio: "Shapes the interface language: type hierarchy, editorial spacing and the interaction details that make a page feel considered.",
+    skills: ["Design systems", "Editorial layout", "Motion design", "Brand craft"],
     links: [
-      { label: "LinkedIn", href: "https://linkedin.com" },
+      { label: "Portfolio", href: "https://example.com" },
       { label: "GitHub", href: "https://github.com" },
+      { label: "WhatsApp", href: "https://wa.me/8801712345678" },
     ],
   },
 ];
