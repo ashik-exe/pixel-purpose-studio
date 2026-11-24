@@ -1,14 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { STUDIO } from "@/lib/site-data";
+import { NAV, STUDIO } from "@/lib/site-data";
 import { Logo } from "./Logo";
 
-const FOOT_NAV = [
-  { to: "/", label: "Home" },
-  { to: "/services", label: "Services" },
-  { to: "/work", label: "Work" },
-  { to: "/about", label: "About & Contact" },
-] as const;
 
 export function Footer() {
   return (
@@ -26,7 +20,7 @@ export function Footer() {
         <div className="md:col-span-2">
           <p className="eyebrow mb-4">Sitemap</p>
           <ul className="space-y-2">
-            {FOOT_NAV.map((n) => (
+            {NAV.map((n) => (
               <li key={n.to}>
                 <Link to={n.to} className="link-underline text-foreground/80 hover:text-foreground">
                   {n.label}

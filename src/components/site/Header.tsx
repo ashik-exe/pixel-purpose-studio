@@ -4,14 +4,9 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 import { Magnetic } from "./Magnetic";
-import { STUDIO } from "@/lib/site-data";
+import { NAV, STUDIO } from "@/lib/site-data";
 
-const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/services", label: "Services" },
-  { to: "/work", label: "Work" },
-  { to: "/about", label: "About & Contact" },
-] as const;
+const MAIN_NAV = NAV.filter((n) => n.to !== "/contact");
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -39,7 +34,7 @@ export function Header() {
         <div className="container-x flex h-16 items-center justify-between md:h-20">
           <Logo />
           <nav className="hidden items-center gap-1 rounded-full border border-border bg-surface/60 p-1 backdrop-blur md:flex">
-            {NAV.map((n) => (
+            {MAIN_NAV.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
@@ -52,9 +47,9 @@ export function Header() {
           </nav>
           <div className="hidden md:block">
             <Magnetic>
-              <Button asChild variant="hero" size="pill">
-                <Link to="/about" hash="contact">
-                  Start a project <ArrowUpRight />
+              <Button asChild variant="hero" size="pill" className="data-[status=active]:shadow-glow">
+                <Link to="/contact" data-cursor="Say hi">
+                  Contact <ArrowUpRight />
                 </Link>
               </Button>
             </Magnetic>
@@ -95,7 +90,7 @@ export function Header() {
             {STUDIO.email}
           </a>
           <Button asChild variant="hero" size="xl" className="w-full">
-            <Link to="/about" hash="contact">
+            <Link to="/contact">
               Start a project <ArrowUpRight />
             </Link>
           </Button>

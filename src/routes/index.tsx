@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/home/Hero";
-import { ClientMarquee } from "@/components/home/ClientMarquee";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
 import { FeaturedCarousel } from "@/components/home/FeaturedCarousel";
-import { Stats } from "@/components/home/Stats";
-import { Testimonials } from "@/components/home/Testimonials";
+import { WhoWeWorkWith } from "@/components/home/WhoWeWorkWith";
+import { Founders } from "@/components/site/Founders";
+import { FaqSection } from "@/components/site/FaqSection";
 import { CtaBlock } from "@/components/site/CtaBlock";
+import { FAQS } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,11 +26,16 @@ function Index() {
   return (
     <>
       <Hero />
-      <ClientMarquee />
       <ServicesPreview />
       <FeaturedCarousel />
-      <Stats />
-      <Testimonials />
+      <Founders eyebrow="(03) — Leadership" title="Meet the founders." className="border-t border-border" />
+      <WhoWeWorkWith />
+      <FaqSection
+        eyebrow="(05) — FAQ"
+        title="Questions, answered."
+        intro="Timelines, pricing, process and life after launch — here's what clients ask us most."
+        items={FAQS}
+      />
       <CtaBlock />
     </>
   );

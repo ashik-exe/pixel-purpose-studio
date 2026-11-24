@@ -8,8 +8,6 @@ import verde from "@/assets/project-verde.jpg";
 import monolith from "@/assets/project-monolith.jpg";
 import team1 from "@/assets/team-1.jpg";
 import team2 from "@/assets/team-2.jpg";
-import team3 from "@/assets/team-3.jpg";
-import team4 from "@/assets/team-4.jpg";
 
 export const STUDIO = {
   name: "Formant",
@@ -168,6 +166,23 @@ export const PROCESS = [
   { step: "02", title: "Design", text: "Moodboards, wireframes and high-fidelity UI. You review every milestone in a clickable prototype." },
   { step: "03", title: "Develop", text: "Clean, fast code with a CMS your team will love. Tested on every screen size and browser." },
   { step: "04", title: "Launch", text: "Go-live, analytics, training and handover — then we stay on to keep improving what we shipped." },
+];
+
+export const NAV = [
+  { to: "/", label: "Home" },
+  { to: "/services", label: "Services" },
+  { to: "/work", label: "Work" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+export const SERVICE_FAQS = [
+  { q: "Can I hire you for just one service?", a: "Yes. Many clients start with a single service — like a redesign or an SEO audit — and add more later. Every service has its own fixed quote." },
+  { q: "Do you build on WordPress, Shopify or custom code?", a: "Whatever fits the job. Marketing sites are usually built with React or Framer, stores on Shopify or WooCommerce, and web apps with custom code." },
+  { q: "Is SEO included with a new website?", a: "Every site ships with technical SEO basics: fast load times, clean structure and meta tags. Ongoing keyword and content work is our monthly SEO service." },
+  { q: "What does Hosting & Maintenance cover?", a: "Managed hosting, daily backups, security monitoring, monthly updates and a set number of content changes — with priority support when you need it." },
+  { q: "Do I own the design files and code?", a: "Completely. Once the final invoice is paid, all designs, code and accounts are transferred to you." },
+  { q: "Can you redesign my existing website?", a: "Yes. We start with an audit of what works and what doesn't, keep your SEO value, and move your content over to the new site." },
 ];
 
 export const FAQS = [
@@ -364,12 +379,48 @@ export const TESTIMONIALS = [
   { quote: "We launched in six weeks and sold out our first batch in nine days. Enough said.", name: "Léa Martin", role: "CEO, Verde Organics" },
 ];
 
-export const TEAM = [
-  { name: "Arif Hossain", role: "Founder & Creative Director", image: team1, bio: "12 years shaping brands for startups and global names." },
-  { name: "Sofia Laurent", role: "Lead Designer", image: team2, bio: "Obsessed with type, grids and the details nobody notices — until they're missing." },
-  { name: "Ethan Cole", role: "Head of Engineering", image: team3, bio: "Turns complex designs into fast, accessible, rock-solid code." },
-  { name: "Hannah Weiss", role: "Project Strategist", image: team4, bio: "Keeps projects on time, on budget and everyone smiling." },
+export type Founder = {
+  name: string;
+  role: string;
+  focus: string;
+  image: string;
+  bio: string;
+  links: { label: string; href: string }[];
+};
+
+export const FOUNDERS: Founder[] = [
+  {
+    name: "Arif Hossain",
+    role: "Co-Founder",
+    focus: "Creative Direction & Strategy",
+    image: team1,
+    bio: "Arif leads brand and design. Ten years of shaping identities and websites for startups and global names taught him one thing: clarity sells.",
+    links: [
+      { label: "LinkedIn", href: "https://linkedin.com" },
+      { label: "Dribbble", href: "https://dribbble.com" },
+    ],
+  },
+  {
+    name: "Nadia Rahman",
+    role: "Co-Founder",
+    focus: "Engineering & Delivery",
+    image: team2,
+    bio: "Nadia runs engineering. She turns ambitious designs into fast, accessible, rock-solid products — and makes sure every launch lands on time.",
+    links: [
+      { label: "LinkedIn", href: "https://linkedin.com" },
+      { label: "GitHub", href: "https://github.com" },
+    ],
+  },
 ];
+
+export const INDUSTRIES = [
+  { icon: "rocket", title: "Startups", text: "From first pitch deck to launch-day website — fast, lean and investor-ready." },
+  { icon: "cloud", title: "SaaS", text: "Marketing sites, onboarding flows and dashboards that turn trials into customers." },
+  { icon: "bag", title: "E-commerce", text: "Online stores with clean product pages and checkouts that convert." },
+  { icon: "building", title: "Enterprise brands", text: "Design systems and multi-site builds that scale across teams and markets." },
+  { icon: "heart", title: "Health & Wellness", text: "Calm, accessible experiences that build trust from the first click." },
+  { icon: "coffee", title: "Hospitality & Lifestyle", text: "Image-led sites for cafés, hotels and brands people want to visit." },
+] as const;
 
 export const VALUES = [
   { title: "Craft over templates", text: "Every project is designed from a blank canvas, for your business only." },

@@ -83,7 +83,7 @@ export function Hero() {
           <div className="flex flex-wrap gap-3 md:col-span-7 md:justify-end">
             <Magnetic>
               <Button asChild variant="hero" size="xl">
-                <Link to="/about" hash="contact">
+                <Link to="/contact">
                   Start a project <ArrowUpRight />
                 </Link>
               </Button>

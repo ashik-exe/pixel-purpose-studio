@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project structure
-- Site content (services, projects, team, prices, contact details) lives in `src/lib/site-data.ts`; pages read from it so copy changes happen in one place.
-- Shared site pieces (header, footer, cursor, magnetic wrapper, reveal animations) live in `src/components/site/`; page-specific sections live in `src/components/<page>/`.
+- Site content (nav links, services, projects, founders, prices, contact details) lives in `src/lib/site-data.ts`; pages read from it so copy changes happen in one place.
+- Shared site pieces (header, footer, cursor, magnetic wrapper, reveal animations, FAQ accordion, founders section) live in `src/components/site/`; page-specific sections live in `src/components/<page>/`.
 - The design is dark-only: all colors are semantic tokens in `src/styles.css`, with custom utilities (`text-mega`, `reveal`, `fill-sweep`, `grain`) defined there via `@utility`.
 - The inquiry form is frontend-only (no backend yet); its validation schemas live in `src/lib/inquiry.ts` and are covered by `src/test/inquiry.test.ts`.

@@ -6,8 +6,8 @@ import { Reveal, SplitWords, useInView } from "@/components/site/Reveal";
 import { TechIcon } from "@/components/site/TechIcon";
 import { CtaBlock } from "@/components/site/CtaBlock";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { FAQS, PROCESS, SERVICES, type Service } from "@/lib/site-data";
+import { FaqSection } from "@/components/site/FaqSection";
+import { PROCESS, SERVICE_FAQS, SERVICES, type Service } from "@/lib/site-data";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -55,33 +55,12 @@ function ServicesPage() {
 
       <ProcessTimeline />
 
-      <section className="py-24 md:py-36">
-        <div className="container-x grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Reveal>
-              <p className="eyebrow mb-5">FAQ</p>
-            </Reveal>
-            <h2 className="text-display">
-              <SplitWords text="Questions, answered." />
-            </h2>
-            <Reveal delay={200}>
-              <p className="mt-6 max-w-sm text-muted-foreground">Can't find what you're looking for? Send us a message — we reply within one business day.</p>
-            </Reveal>
-          </div>
-          <div className="md:col-span-7">
-            <Accordion type="single" collapsible defaultValue="faq-0">
-              {FAQS.map((f, i) => (
-                <AccordionItem key={f.q} value={`faq-${i}`} className="border-border">
-                  <AccordionTrigger className="py-6 font-display text-lg font-semibold tracking-tight hover:no-underline hover:text-primary md:text-2xl [&>svg]:h-5 [&>svg]:w-5">
-                    {f.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="max-w-2xl pb-6 text-base text-muted-foreground">{f.a}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-        </div>
-      </section>
+      <FaqSection
+        eyebrow="Service FAQ"
+        title="About our services."
+        intro="What's included, which platforms we use and who owns the work — the details clients ask about before they hire us."
+        items={SERVICE_FAQS}
+      />
 
       <CtaBlock />
     </>
@@ -141,7 +120,7 @@ function ServiceCard({ service: s, open, onToggle }: { service: Service; open: b
                   <span className="font-display text-3xl font-semibold text-primary">{s.price}</span>
                 </div>
                 <Button asChild variant="hero" size="pill">
-                  <Link to="/about" hash="contact">
+                  <Link to="/contact">
                     Get a quote <ArrowUpRight />
                   </Link>
                 </Button>
