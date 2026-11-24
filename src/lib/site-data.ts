@@ -7,7 +7,7 @@ import pulse from "@/assets/project-pulse.jpg";
 import verde from "@/assets/project-verde.jpg";
 import monolith from "@/assets/project-monolith.jpg";
 import team1 from "@/assets/team-1.jpg";
-import team2 from "@/assets/team-2.jpg";
+import team3 from "@/assets/team-3.jpg";
 
 export const STUDIO = {
   name: "Formant",
@@ -390,22 +390,22 @@ export type Founder = {
 
 export const FOUNDERS: Founder[] = [
   {
-    name: "Arif Hossain",
+    name: "Ashikur Rahman",
     role: "Co-Founder",
     focus: "Creative Direction & Strategy",
     image: team1,
-    bio: "Arif leads brand and design. Ten years of shaping identities and websites for startups and global names taught him one thing: clarity sells.",
+    bio: "Ashikur leads brand and design. Ten years of shaping identities and websites for startups and global names taught him one thing: clarity sells.",
     links: [
       { label: "LinkedIn", href: "https://linkedin.com" },
       { label: "Dribbble", href: "https://dribbble.com" },
     ],
   },
   {
-    name: "Nadia Rahman",
+    name: "Mashrafe Molla",
     role: "Co-Founder",
     focus: "Engineering & Delivery",
-    image: team2,
-    bio: "Nadia runs engineering. She turns ambitious designs into fast, accessible, rock-solid products — and makes sure every launch lands on time.",
+    image: team3,
+    bio: "Mashrafe runs engineering. He turns ambitious designs into fast, accessible, rock-solid products — and makes sure every launch lands on time.",
     links: [
       { label: "LinkedIn", href: "https://linkedin.com" },
       { label: "GitHub", href: "https://github.com" },
