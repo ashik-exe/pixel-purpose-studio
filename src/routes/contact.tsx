@@ -28,7 +28,7 @@ function ContactPage() {
         eyebrow="Contact"
         title="Let's build"
         accent="something great."
-        intro="Tell us a bit about your project and we'll reply within one business day with ideas and a ballpark quote."
+        intro="Tell us a bit about your project and we'll review your goals, ideas and the right next steps."
       />
 
       <section id="contact" className="pb-24 md:pb-36">
@@ -41,7 +41,7 @@ function ContactPage() {
               <SplitWords text="Prefer to talk directly?" />
             </h2>
             <Reveal delay={200}>
-              <p className="mt-5 max-w-md text-lg text-muted-foreground">Fill in the form, or reach us by email, phone or WhatsApp. We reply within one business day.</p>
+              <p className="mt-5 max-w-md text-lg text-muted-foreground">Fill in the form, or reach us by email, phone or WhatsApp. We'll review your project and get in touch.</p>
             </Reveal>
 
             <Reveal delay={300} className="mt-10 space-y-4">

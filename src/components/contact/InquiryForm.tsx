@@ -1,9 +1,11 @@
 import { useState, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { ArrowLeft, ArrowRight, Check, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { BUDGET_MAX, BUDGET_MIN, SERVICES, TIMELINES } from "@/lib/site-data";
 import { STEP_SCHEMAS, formatMoney, type Inquiry } from "@/lib/inquiry";
+import { submitInquiry } from "@/lib/inquiry.functions";
 
 const STEPS = ["Service", "Budget", "Timeline", "Details"];
 
@@ -22,6 +24,9 @@ export function InquiryForm() {
   const [data, setData] = useState<Inquiry>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const sendInquiry = useServerFn(submitInquiry);
 
   const set = <K extends keyof Inquiry>(k: K, v: Inquiry[K]) => {
     setData((d) => ({ ...d, [k]: v }));
@@ -48,19 +53,32 @@ export function InquiryForm() {
     return false;
   };
 
-  const next = () => {
+  const next = async () => {
     if (!validate()) return;
-    if (step < STEPS.length - 1) setStep(step + 1);
-    else setDone(true);
+    if (step < STEPS.length - 1) {
+      setStep(step + 1);
+      return;
+    }
+
+    setPending(true);
+    setSubmitError("");
+    try {
+      await sendInquiry({ data });
+      setDone(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error && error.message ? error.message : "We couldn't send your inquiry. Please try again.");
+    } finally {
+      setPending(false);
+    }
   };
 
-  if (done) return <Success name={data.name.split(" ")[0] ?? ""} onReset={() => { setData(EMPTY); setStep(0); setDone(false); }} />;
+  if (done) return <Success name={data.name.split(" ")[0] ?? ""} onReset={() => { setData(EMPTY); setStep(0); setErrors({}); setSubmitError(""); setDone(false); }} />;
 
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        next();
+        void next();
       }}
       className="rounded-3xl border border-border bg-surface p-6 md:p-10"
       noValidate
@@ -188,9 +206,13 @@ export function InquiryForm() {
         ) : (
           <span className="font-mono text-xs text-muted-foreground">Takes ~1 minute</span>
         )}
-        <Button type="submit" variant="hero" size="xl">
-          {step === STEPS.length - 1 ? "Send inquiry" : "Continue"} <ArrowRight />
-        </Button>
+        <div className="flex flex-col items-end gap-3">
+          {submitError && <p role="alert" className="max-w-sm text-right text-sm text-destructive">{submitError}</p>}
+          <Button type="submit" variant="hero" size="xl" disabled={pending}>
+            {pending ? "Sending…" : step === STEPS.length - 1 ? "Send inquiry" : "Continue"}
+            {pending ? <LoaderCircle className="animate-spin" /> : <ArrowRight />}
+          </Button>
+        </div>
       </div>
     </form>
   );
@@ -243,7 +265,7 @@ function Success({ name, onReset }: { name: string; onReset: () => void }) {
         </svg>
       </div>
       <h3 className="mt-8 font-display text-4xl font-bold tracking-tight md:text-5xl">Thanks{name ? `, ${name}` : ""}!</h3>
-      <p className="mt-3 max-w-sm text-muted-foreground">Your inquiry is in. We'll get back to you within one business day with next steps.</p>
+      <p className="mt-3 max-w-sm text-muted-foreground">Your inquiry has been saved. We'll review your project and get in touch with next steps.</p>
       <Button variant="line" size="pill" className="mt-8" onClick={onReset}>
         Send another inquiry
       </Button>
