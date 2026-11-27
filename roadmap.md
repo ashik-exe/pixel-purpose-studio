@@ -8,7 +8,7 @@
 - [x] Brief v2: 5-link nav, 8-section Home (founders, who we work with, FAQ), separate Contact page, service FAQs, page transitions
 - [x] Co-founder names, photos, roles, skills
 - [x] Portfolio, GitHub and WhatsApp links for each founder (dummy links, per user)
-- [ ] Complete website: store every inquiry securely with server-side validation
-- [ ] Notify the owner by email when a verified sending domain and owner address are available
-- [ ] Verify all pages, navigation, project filters/modals, and the full inquiry flow on desktop and mobile
-- [ ] Run tests, production build checks, and final accessibility/metadata review
+- [x] Complete website: store every inquiry securely with server-side validation
+- [ ] Notify owner at hello.formant@gmail.com (waiting on a verified sending domain)
+- [x] Verify all pages, navigation, project filters/modals, and the full inquiry flow on desktop and mobile
+- [x] Run tests, production build checks, and final accessibility/metadata review
