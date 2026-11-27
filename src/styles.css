@@ -65,7 +65,7 @@
   --animate-spin-slow: spin 18s linear infinite;
 }
 
-/* Formant is dark-only: one near-black canvas with a single electric-lime accent. */
+/* Formant defaults to dark; html.light swaps the same tokens to a warm paper palette. */
 :root {
   --radius: 1rem;
   --background: oklch(0.135 0.006 120);
@@ -114,6 +114,37 @@
   --gradient-fade-b: linear-gradient(to bottom, transparent, var(--background));
   --shadow-glow: 0 0 60px -10px color-mix(in oklab, var(--primary) 55%, transparent);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.light {
+  color-scheme: light;
+  --background: oklch(0.975 0.008 105);
+  --foreground: oklch(0.17 0.01 120);
+  --surface: oklch(0.945 0.01 108);
+  --surface-2: oklch(0.91 0.012 110);
+  --card: oklch(0.945 0.01 108);
+  --card-foreground: oklch(0.17 0.01 120);
+  --popover: oklch(0.985 0.006 105);
+  --popover-foreground: oklch(0.17 0.01 120);
+  --primary: oklch(0.8 0.21 128);
+  --primary-glow: oklch(0.86 0.21 122);
+  --primary-foreground: oklch(0.16 0.02 125);
+  --secondary: oklch(0.91 0.012 110);
+  --secondary-foreground: oklch(0.17 0.01 120);
+  --muted: oklch(0.91 0.012 110);
+  --muted-foreground: oklch(0.44 0.015 115);
+  --accent: oklch(0.8 0.21 128);
+  --accent-foreground: oklch(0.16 0.02 125);
+  --destructive: oklch(0.55 0.21 25);
+  --border: oklch(0.17 0.01 120 / 12%);
+  --border-strong: oklch(0.17 0.01 120 / 26%);
+  --input: oklch(0.17 0.01 120 / 18%);
+  --scrim: oklch(0.12 0.005 120 / 75%);
+  --sidebar: oklch(0.945 0.01 108);
+  --sidebar-foreground: oklch(0.17 0.01 120);
+  --sidebar-accent: oklch(0.91 0.012 110);
+  --sidebar-accent-foreground: oklch(0.17 0.01 120);
+  --sidebar-border: oklch(0.17 0.01 120 / 12%);
 }
 
 @layer base {
@@ -284,6 +315,9 @@
 
 @utility map-dark {
   filter: grayscale(1) invert(0.92) contrast(0.9) brightness(0.9);
+  html.light & {
+    filter: grayscale(1) contrast(0.95);
+  }
 }
 
 @utility page-enter {

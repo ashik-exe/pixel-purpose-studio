@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 import { Magnetic } from "./Magnetic";
+import { ThemeToggle } from "./ThemeToggle";
 import { NAV, STUDIO } from "@/lib/site-data";
 
 const MAIN_NAV = NAV.filter((n) => n.to !== "/contact");
@@ -45,6 +46,8 @@ export function Header() {
               </Link>
             ))}
           </nav>
+          <div className="flex items-center gap-2">
+          <ThemeToggle />
           <div className="hidden md:block">
             <Magnetic>
               <Button asChild variant="hero" size="pill" className="data-[status=active]:shadow-glow">
@@ -63,6 +66,7 @@ export function Header() {
             <span className={`h-px w-5 bg-foreground transition-transform duration-500 ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
             <span className={`h-px w-5 bg-foreground transition-transform duration-500 ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
           </button>
+          </div>
         </div>
       </header>
 
